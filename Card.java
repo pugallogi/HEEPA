@@ -10,18 +10,22 @@ public class Card
     byte bytCard;
     
     
-    Card(byte c)
+    Card()
     {
-        this.bytCard = c;
-    }
-    
-    public static byte DealCard()
-    {
-        byte tempCard = (byte)((Math.random())*13+1);
+        byte tempCard;
+        
+        tempCard = (byte)(Math.random()*14);
+        
         if(tempCard>10)
         {
             tempCard=10;
         }
-        return tempCard;
+        
+        this.bytCard = tempCard;
+    }
+    
+    public String toString()
+    {
+        return ""+this.bytCard;
     }
 }

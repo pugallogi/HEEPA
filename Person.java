@@ -13,18 +13,20 @@ public class Person
     //creating variable string for player name 
     String strPlayerName;
     //creating a arraylist for cards based on the object card
-    ArrayList<Card> cards = new ArrayList<Card>();
+    ArrayList<Card> cards;
     
     //constructor for player name
     Person(String s)
     {
-        strPlayerName = s;
+        this.strPlayerName = s;
+        this.cards = new ArrayList<Card>();
     }
     
     //default constructor for player name
     Person()
     {
-        strPlayerName = "unknown";
+        this.strPlayerName = "unknown";
+        this.cards = new ArrayList<Card>();
     }
 
 }

@@ -10,6 +10,7 @@ import java.util.List;
 
 public class Gambler extends Person
 {
+<<<<<<< HEAD
     short shrGamesPlayed;
     
     
@@ -20,8 +21,17 @@ public class Gambler extends Person
     }
     
     Gambler(String s)
+=======
+    short shrMoney=500;
+    Gambler(String s, short m)
+>>>>>>> 2db0f0ab568bb14d494f2ab913590041faae436f
     {
         super(s);
+        this.shrMoney=m;
     }
     
+    public byte dealCard()
+    {
+        Card.Card();
+    }
 }

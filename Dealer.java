@@ -7,7 +7,7 @@
  */
 //import arraylist
 import java.util.ArrayList;
-public class Dealer
+public class Dealer extends Person
 {
     //declare instance variables for Dealer class
     String strName;

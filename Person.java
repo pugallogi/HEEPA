@@ -7,4 +7,8 @@
  */
 public class Person
 {
+    //declare instance variables for the person class
+    String strPerson;
+    
+    byte bytDealCard;
 }

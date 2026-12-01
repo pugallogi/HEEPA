@@ -14,5 +14,8 @@ public class Gambler extends Person
         this.shrMoney=m;
     }
     
-    
+    public byte dealCard()
+    {
+        Card.Card();
+    }
 }

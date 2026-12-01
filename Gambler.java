@@ -18,4 +18,9 @@ public class Gambler extends Person
     {
         Card.Card();
     }
+    
+    public double playGame()
+    {
+        
+    }
 }

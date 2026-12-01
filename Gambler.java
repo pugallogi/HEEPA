@@ -7,16 +7,12 @@
  */
 public class Gambler extends Person
 {
-    
-    
-    
-    
-    
-    
-    
-    Gambler(String s)
+    short shrMoney=500;
+    Gambler(String s, short m)
     {
         super(s);
+        this.shrMoney=m;
     }
+    
     
 }

@@ -9,6 +9,7 @@
 import java.util.ArrayList;
 public class Person
 {
+
     //creating variable string for player name 
     String strPlayerName;
     //creating a arraylist for cards based on the object card
@@ -25,4 +26,5 @@ public class Person
     {
         strPlayerName = "unknown";
     }
+
 }

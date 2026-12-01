@@ -9,20 +9,9 @@ public class TestClass
 {
     public static void main(String[] args)
     {
-<<<<<<< HEAD
-        
-        
-        Card c1 = new Card(Card.DealCard());
-        Card c2 = new Card(Card.DealCard());
+        Card c1 = new Card();
+        Card c2 = new Card();
     
         System.out.println(c1+"\n"+c2);
-
-=======
-        Card c1 = new Card();
-        
-        Card c2 = new Card();
-
-        
->>>>>>> 8c2aeda371cc84444cc8f4038d3a827dcd76247f
     }
 }

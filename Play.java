@@ -9,11 +9,10 @@
 import java.util.Scanner;
 public class Play
 {
-    public static void main(String args[]){
-        //creating a string variable to hold users input
+    public static void play()
+    {
         String strUserInput;
         
-        //outputting a question for the users name
         System.out.println("Hello there what is your name?");
         
         //populating strUserInput with users response
@@ -22,5 +21,9 @@ public class Play
         
         //outputting welcome screen
         System.out.println("Welcome to HEEPA BlackJack " + P1.strPlayerName);
+        
+        System.out.println("Welcome to BlackJack " + P1.strPlayerName);
+        
+
     }
 }

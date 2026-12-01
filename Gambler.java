@@ -7,4 +7,16 @@
  */
 public class Gambler extends Person
 {
+    
+    
+    
+    
+    
+    
+    
+    Gambler(String s)
+    {
+        super(s);
+    }
+    
 }

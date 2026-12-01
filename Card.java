@@ -1,9 +1,9 @@
 
 /**
- * Write a description of class Card here.
+ * Description: 
  *
- * @author (your name)
- * @version (a version number or a date)
+ * @author (Eryk Mooder)
+ * @version (11/30/2026)
  */
 public class Card
 {

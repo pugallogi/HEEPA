@@ -5,24 +5,23 @@
  * @author (your name)
  * @version (a version number or a date)
  */
+//importing scanner 
 import java.util.Scanner;
 public class Play
 {
-<<<<<<< HEAD
     public static void main(String args[]){
-         String strUserInput;
-         
+        //creating a string variable to hold users input
+        String strUserInput;
+        
+        //outputting a question for the users name
         System.out.println("Hello there what is your name?");
+        
+        //populating strUserInput with users response
         strUserInput = new Scanner(System.in).nextLine();
         Person P1 = new Person(strUserInput);
         
-        System.out.println("Welcome to BlackJack " + P1.strUserInput);
-=======
-    public static void play()
-    {
-        System.out.println("Welcome to the HEEPA Casino");
-        
-        
->>>>>>> 8c2aeda371cc84444cc8f4038d3a827dcd76247f
+        //outputting welcome screen
+        System.out.println("Welcome to HEEPA BlackJack " + P1.strPlayerName);
+
     }
 }

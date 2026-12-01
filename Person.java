@@ -13,7 +13,7 @@ public class Person
     //creating variable string for player name 
     String strPlayerName;
     //creating a arraylist for cards based on the object card
-    ArrayList<Card>cards = new ArrayList<Card>();
+    ArrayList<Card> cards = new ArrayList<Card>();
     
     //constructor for player name
     Person(String s)

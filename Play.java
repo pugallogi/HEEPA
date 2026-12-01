@@ -22,6 +22,5 @@ public class Play
         
         //outputting welcome screen
         System.out.println("Welcome to HEEPA BlackJack " + P1.strPlayerName);
-
     }
 }

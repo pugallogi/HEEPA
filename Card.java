@@ -9,19 +9,43 @@ public class Card
 {
     byte bytCard;
     
-    
-    Card(byte c)
+    Card()
     {
-        this.bytCard = c;
-    }
-    
-    public static byte DealCard()
-    {
-        byte tempCard = (byte)((Math.random())*13+1);
+        byte tempCard;
+        
+        tempCard = (byte)(Math.random()*13+1);
+        if(tempCard==1)
+        {
+            System.out.println("It's an ace");
+        }
+        else if(tempCard==11)
+        {
+            System.out.println("It's a jack");
+        }
+        else if(tempCard==12)
+        {
+            System.out.println("It's a queen");
+        }
+        else if(tempCard==13)
+        {
+            System.out.println("It's a king");
+        }
+        else
+        {
+            System.out.println("It's a "+tempCard);
+        }
+        
+        
         if(tempCard>10)
         {
             tempCard=10;
         }
-        return tempCard;
+        
+        this.bytCard = tempCard;
+    }
+    
+    public String toString()
+    {
+        return ""+this.bytCard;
     }
 }

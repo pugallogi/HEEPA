@@ -1,14 +1,30 @@
 
 /**
- * Write a description of class Person here.
+ *Description: Super class thats going to hold the name and the cards
  *
- * @author (your name)
- * @version (a version number or a date)
+ * @author (Pugal Logeesan)
+ * @version (11/30/2026)
  */
+//import ArrayList 
+import java.util.ArrayList;
 public class Person
 {
-    //declare instance variables for the person class
-    String strPerson;
+
+    //creating variable string for player name 
+    String strPlayerName;
+    //creating a arraylist for cards based on the object card
+    ArrayList<Card>cards = new ArrayList<Card>();
     
-    byte bytDealCard;
+    //constructor for player name
+    Person(String s)
+    {
+        strPlayerName = s;
+    }
+    
+    //default constructor for player name
+    Person()
+    {
+        strPlayerName = "unknown";
+    }
+
 }

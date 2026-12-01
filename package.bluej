@@ -1,10 +1,13 @@
 #BlueJ package file
-dependency1.from=TestClass
+dependency1.from=Dealer
 dependency1.to=Card
 dependency1.type=UsesDependency
-dependency2.from=Dealer
+dependency2.from=TestClass
 dependency2.to=Card
 dependency2.type=UsesDependency
+dependency3.from=Person
+dependency3.to=Card
+dependency3.type=UsesDependency
 editor.fx.0.height=739
 editor.fx.0.width=816
 editor.fx.0.x=552
@@ -19,7 +22,7 @@ package.editor.x=953
 package.editor.y=0
 package.frame.height=1039
 package.frame.width=974
-package.numDependencies=2
+package.numDependencies=3
 package.numTargets=6
 package.showExtends=true
 package.showUses=true

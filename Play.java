@@ -7,4 +7,10 @@
  */
 public class Play
 {
+    public static void play()
+    {
+        System.out.println("Welcome to the HEEPA Casino");
+        
+        
+    }
 }

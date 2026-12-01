@@ -8,10 +8,10 @@
 import java.util.Scanner;
 public class Play
 {
-    public static void main(String args[])
+    public static void play()
     {
         String strUserInput;
-         
+        
         System.out.println("Hello there what is your name?");
         strUserInput = new Scanner(System.in).nextLine();
         Person P1 = new Person(strUserInput);

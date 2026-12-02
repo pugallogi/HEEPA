@@ -12,8 +12,8 @@ public class Gambler extends Person
     static byte shrGamesPlayed;
     ArrayList<String> GameWL = new <String>ArrayList();
     short shrBet;
-    static byte bytWin;
-    static byte bytLoss;short shrMoney;
+    static byte bytWin, bytLoss;
+    static short shrMoney;
 
 
     Gambler(String s)

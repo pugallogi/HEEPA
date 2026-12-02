@@ -10,8 +10,8 @@ public class Card
     //declare an instance variable to hold the card that was drawn
     byte bytCard;
     
-    //constructor to intailize an object of card
-    public Card()
+    //method to return a card in a byte
+    public static byte card()
     {
         //temparory variable to hold the score of the card
         byte tempCard;
@@ -48,7 +48,7 @@ public class Card
         }
         
         //sets the instance variable equal to the tempCard
-        this.bytCard = tempCard;
+        return tempCard;
     }
     
     //toString method to output the value of the card

@@ -12,7 +12,93 @@ public class Dealer extends Person
     //declare instance variables for Dealer class
     String strName;
     
-    //declare array list for dealt cards
-    ArrayList<Card> deck = new ArrayList<>();
+    public static String strDefaultName = "Dealer";
     
-}
+    //declare array list for dealt cards
+    ArrayList<Card> cards = new ArrayList<>();
+    
+    
+    
+    // Constructor
+    Dealer(String name) 
+    {
+        super(name);
+        
+        cards = new ArrayList<Card>();
+    }
+
+    // Default Constructor
+    Dealer() 
+    {
+        super(strDefaultName);
+        
+        cards = new ArrayList<Card>();
+    
+    }
+    
+    //Deal Card Method 
+    //Draws and adds one card to dealer's hand and returns point value
+    public byte dealCard()
+    {
+        //create new card object
+        Card newCard = new Card();
+        
+        //add card to Dealer's ArraList
+        cards.add(newCard);
+        
+        //return the card's value as a byte
+        return newCard.getBytCard();
+    }
+    
+    
+    // Getter method - returns card in array list
+    public ArrayList<Card> getCards() {
+        return cards;
+    }
+    
+    // clearCards - clears all of the card in dealer's hand
+    public void clearCards() {
+        cards.clear();
+    }
+    
+    // Calculates the total points in the dealer's hand (Aces count as 11 or 1)
+    public byte getHandTotal() 
+    {
+        // declare a variabels of type byte to keep track of the dealer's running point total
+        //and two keep trach of the number of aces
+        byte bytTotal = 0;
+        byte bytAces = 0;
+        
+        //for loop - loops through each card in the arraylist
+
+        for (int i = 0; i < cards.size(); i++) {
+            // select card at index 1
+            Card currentCard = cards.get(i);
+            
+            // store point value of card as a byte
+            byte val = currentCard.getBytCard();
+
+            // Checks if the card is an Ace, checks if card value is equal to 1
+            if (val == 1) {
+                // Counts ace as a byte value of 1 in hand
+                bytAces = (byte) (bytAces + 1);
+                // Adds 11 points to the total (the best value for an Ace)
+                bytTotal = (byte) (bytTotal + 11);
+            } else {
+                // For any other cards adds normal value
+                bytTotal = (byte) (bytTotal + val);
+            }
+        }
+        
+        // while loop - keeps deales from losing when they have an ace.
+        while (bytTotal > 21 && bytAces > 0) {
+            // Subtracts 10 points so the Ace changes from worth 11 to worth 1
+            bytTotal = (byte) (bytTotal - 10);
+            // Reduces the count of Aces still valued at 11
+            bytAces = (byte) (bytAces - 1);
+        }
+        
+        // Returns the final calculated hand total as a byte
+        return bytTotal;
+    }
+    }

@@ -13,18 +13,12 @@ public class Gambler extends Person
     ArrayList<String> GameWL = new <String>ArrayList();
     short shrBet;
     static byte bytWin;
-    static byte bytLoss;
+    static byte bytLoss;short shrMoney;
     
     Gambler(String s)
     {
         super(s);
-    }
-
-    short shrMoney=500;
-    Gambler(String s, short m)
-    {
-        super(s);
-        this.shrMoney=m;
+        this.shrMoney=500;
     }
     
     //Private method that takes GameWL for outputing Win/Loss ratio to the screen

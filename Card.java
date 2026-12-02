@@ -11,7 +11,7 @@ public class Card
     byte bytCard;
     
     //constructor to intailize an object of card
-    Card()
+    public Card()
     {
         //temparory variable to hold the score of the card
         byte tempCard;

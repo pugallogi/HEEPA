@@ -5,29 +5,36 @@
  * @author (your name)
  * @version (a version number or a date)
  */
+import java.util.Scanner;
 public class gamblerHussein
 {
-    // instance variables - replace the example below with your own
-    private int x;
-
-    /**
-     * Constructor for objects of class gamblerHussein
-     */
-    public gamblerHussein()
+    short shrBet, shrMoney;
+    
+    public short bet()
     {
-        // initialise instance variables
-        x = 0;
-    }
-
-    /**
-     * An example of a method - replace this comment with your own
-     *
-     * @param  y  a sample parameter for a method
-     * @return    the sum of x and y
-     */
-    public int sampleMethod(int y)
-    {
-        // put your code here
-        return x + y;
+        boolean bolE = true;
+        do
+        {
+            try
+            {
+                System.out.println("How much do you want to bet?");
+                shrBet=new Scanner(System.in).nextShort();
+                if(shrBet >= shrMoney)
+                {
+                    bolE = false;
+                    
+                }
+                else if (shrBet < 0)
+                {
+                    System.out.println("ERROR PLEASE ENTER A NUMBER FROM GREATER THEN 0");
+                    bolE = true;
+                }
+            }catch(Exception e)
+            {
+                System.out.println("ERROR PLEASE ENTER A NUMBER FROM 1-32000");
+                bolE = true;
+            }
+        }while(bolE);
+        return shrBet;
     }
 }

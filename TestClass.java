@@ -9,15 +9,12 @@ public class TestClass
 {
     public static void main(String[] args)
     {
-
-        Card c1 = new Card();
-        Card c2 = new Card();
-    
-        System.out.println(c1+"\n"+c2);
-
+        Dealer d1 = new Dealer("test");
         
+        //doesn't go into cards arraylist
+        d1.cards.add(d1.card());
+        d1.cards.add(d1.card());
         
-
-        
+        System.out.println(d1.getHandTotal());
     }
 }

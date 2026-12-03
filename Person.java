@@ -72,5 +72,46 @@ public class Person
         //sets the instance variable equal to the tempCard
         return tempCard;
     }
+    
+    // Calculates the total points in the dealer's hand (Aces count as 11 or 1)
+    public byte getHandTotal() 
+    {
+        // declare a variabels of type byte to keep track of the dealer's running point total
+        //and two keep trach of the number of aces
+        byte bytTotal = 0;
+        byte bytAces = 0;
+        
+        //for loop - loops through each card in the arraylist
 
+        for (byte i = 0; i < this.cards.size(); i++) 
+        {
+            // select card at index 1
+            byte currentCard = this.cards.get(i);
+            
+            // Checks if the card is an Ace, checks if card value is equal to 1
+            if (currentCard == 1) 
+            {
+                // Counts ace as a byte value of 1 in hand
+                bytAces += (byte) (1);
+                // Adds 11 points to the total (the best value for an Ace)
+                bytTotal += (byte) (11);
+            } 
+            else 
+            {
+                // For any other cards adds normal value
+                bytTotal += currentCard;
+            }
+        }
+        
+        // while loop - keeps deales from losing when they have an ace.
+        while (bytTotal > 21 && bytAces > 0) {
+            // Subtracts 10 points so the Ace changes from worth 11 to worth 1
+            bytTotal -= (byte) (10);
+            // Reduces the count of Aces still valued at 11
+            bytAces -= (byte) (1);
+        }
+        
+        // Returns the final calculated hand total as a byte
+        return bytTotal;
+    }
 }

@@ -52,6 +52,7 @@ public class Dealer extends Person
     //}
     
     // Calculates the total points in the dealer's hand (Aces count as 11 or 1)
+    @Override
     public byte getHandTotal() 
     {
         // declare a variabels of type byte to keep track of the dealer's running point total
@@ -61,35 +62,32 @@ public class Dealer extends Person
         
         //for loop - loops through each card in the arraylist
 
-        for (int i = 0; i < cards.size(); i++) 
+        for (byte i = 0; i < this.cards.size(); i++) 
         {
             // select card at index 1
-            byte currentCard = cards.get(i);
-            
-            // store point value of card as a byte
-            byte val = currentCard;
+            byte currentCard = this.cards.get(i);
             
             // Checks if the card is an Ace, checks if card value is equal to 1
-            if (val == 1) 
+            if (currentCard == 1) 
             {
                 // Counts ace as a byte value of 1 in hand
-                bytAces = (byte) (bytAces + 1);
+                bytAces += (byte) (1);
                 // Adds 11 points to the total (the best value for an Ace)
-                bytTotal = (byte) (bytTotal + 11);
+                bytTotal += (byte) (11);
             } 
             else 
             {
                 // For any other cards adds normal value
-                bytTotal = (byte) (bytTotal + val);
+                bytTotal += currentCard;
             }
         }
         
         // while loop - keeps deales from losing when they have an ace.
         while (bytTotal > 21 && bytAces > 0) {
             // Subtracts 10 points so the Ace changes from worth 11 to worth 1
-            bytTotal = (byte) (bytTotal - 10);
+            bytTotal -= (byte) (10);
             // Reduces the count of Aces still valued at 11
-            bytAces = (byte) (bytAces - 1);
+            bytAces -= (byte) (1);
         }
         
         // Returns the final calculated hand total as a byte

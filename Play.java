@@ -21,13 +21,13 @@ public class Play
         Gambler G1 = new Gambler(strUserInput);
         
         //outputting welcome screen
-        System.out.println("Welcome to HEEPA BlackJack " + P1.strPlayerName);
+        System.out.println("Welcome to HEEPA BlackJack " + G1.strPlayerName);
         
         System.out.println("You have 500 to play with courtesy of us");
         
         do
         {
-            System.out.println("Current Money: "+
+            System.out.println("Current Money: ");
             
             
             

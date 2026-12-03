@@ -36,6 +36,10 @@ public class Play
             {
                 bolLoop=false;
             }
+            else if(G1.shrMoney==0)
+            {
+                bolLoop=false;
+            }
             else
             {
                 G1.card();
@@ -43,6 +47,7 @@ public class Play
                 G1.card();
                 D1.card();
                 
+                D1.bytTotal = D1.getHandTotal();
                 
                 while(bolLoop==true)
                 {
@@ -60,6 +65,11 @@ public class Play
                         {
                             G1.card();
                             bolLoop=false;
+                            G1.bytTotal = G1.getHandTotal();
+                            if(G1.bytTotal >21)
+                            {
+                                strUserInput="leave";
+                            }
                         }
                         else if("stand".equalsIgnoreCase(strUserInput))
                         {
@@ -76,8 +86,20 @@ public class Play
                         bolLoop=true;
                     }
                 }
+                bolLoop=true;
+                if(G1.bytTotal >21)
+                {
+                    System.out.println("You busted");
+                    G1.shrMoney -= G1.shrBet;
+                    G1.bytLoss +=1;
+                    G1.GameWL.add("Loss");
+                }
                 
-                
+                while(D1.bytTotal<17)
+                {
+                    D1.card();
+                    D1.bytTotal = D1.getHandTotal();
+                }
             }
         }while(bolLoop==true);
     }

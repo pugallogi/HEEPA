@@ -20,6 +20,7 @@ public class Gambler extends Person
     static short shrMoney;
     static byte shrGamesPlayed;
     
+    //getter to return money
     public short getMoney()
     {
         return this.shrMoney;
@@ -147,5 +148,7 @@ public class Gambler extends Person
         // Returns the final calculated hand total as a byte
         return bytTotal;
     }
+    
+    
 }
 

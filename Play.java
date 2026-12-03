@@ -14,6 +14,8 @@ public class Play
         String strUserInput;
         boolean bolLoop=true;
         
+        Dealer D1 = new Dealer("Donna");
+        
         System.out.println("Hello there what is your name?");
         
         //populating strUserInput with users response
@@ -27,10 +29,25 @@ public class Play
         
         do
         {
-            System.out.println("Current Money: ");
+            System.out.println("Current Money: "+G1.getMoney());
             
-            
-            
+            System.out.println("Bet of : $"+G1.bet());
+            if(G1.shrBet==0)
+            {
+                bolLoop=false;
+            }
+            else
+            {
+                
+                
+                
+                
+                
+                
+                
+                
+                
+            }
         }while(bolLoop);
     }
 }

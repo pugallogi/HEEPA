@@ -36,11 +36,13 @@ public class Gambler extends Person
             try
             {
                 System.out.println("How much do you want to bet?");
+                System.out.println("To exit, please bet 0");
                 shrBet=new Scanner(System.in).nextShort();
-                if(shrBet >= shrMoney)
+                bolE=false;
+                if(shrBet > shrMoney)
                 {
-                    bolE = false;
-                    
+                    bolE = true;
+                    System.out.println("ERROR PLEASE ENTER AN AMOUNT OF MONEY YOU HAVE");
                 }
                 else if (shrBet < 0)
                 {
@@ -49,7 +51,7 @@ public class Gambler extends Person
                 }
             }catch(Exception e)
             {
-                System.out.println("ERROR PLEASE ENTER A NUMBER FROM 1-32000");
+                System.out.println("ERROR PLEASE ENTER A NUMBER");
                 bolE = true;
             }
         }while(bolE);

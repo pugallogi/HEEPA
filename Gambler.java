@@ -19,7 +19,12 @@ public class Gambler extends Person
     //declare a static short for moeny
     static short shrMoney;
     static byte shrGamesPlayed;
-
+    
+    public short getMoney()
+    {
+        return this.shrMoney;
+    }
+    
     Gambler(String s)
     {
         super(s);
@@ -46,7 +51,7 @@ public class Gambler extends Person
                 }
                 else if (shrBet < 0)
                 {
-                    System.out.println("ERROR PLEASE ENTER A NUMBER FROM GREATER THEN 0");
+                    System.out.println("ERROR PLEASE ENTER A NUMBER GREATER THAN 0");
                     bolE = true;
                 }
             }catch(Exception e)

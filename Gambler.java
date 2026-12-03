@@ -13,10 +13,6 @@ public class Gambler extends Person
 
     
     
-    
-    
-    
-    
     Gambler(String s)
     {
         super(s);
@@ -28,5 +24,5 @@ public class Gambler extends Person
         super(s);
         this.shrMoney=m;
     }
-    
 }
+

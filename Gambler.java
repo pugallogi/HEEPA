@@ -18,6 +18,8 @@ public class Gambler extends Person
     static byte bytWin, bytLoss;
     //declare a static short for moeny
     static short shrMoney;
+    static byte shrGamesPlayed;
+
     Gambler(String s)
     {
         super(s);

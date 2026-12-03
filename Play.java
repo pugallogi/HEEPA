@@ -29,77 +29,132 @@ public class Play
         
         do
         {
-            System.out.println("Current Money: "+G1.getMoney());
-            
-            System.out.println("Bet of : $"+G1.bet());
-            if(G1.shrBet==0)
-            {
-                bolLoop=false;
-            }
-            else if(G1.shrMoney==0)
+            if(G1.shrMoney==0)
             {
                 bolLoop=false;
             }
             else
             {
-                G1.card();
-                D1.card();
-                G1.card();
-                D1.card();
+                System.out.println("Current Money: "+G1.getMoney());
                 
-                D1.bytTotal = D1.getHandTotal();
+                System.out.println("Bet of : $"+G1.bet());
                 
-                while(bolLoop==true)
+                if(G1.shrBet==0)
                 {
-                    G1.bytTotal = G1.getHandTotal();
-                    System.out.println("You total is "+G1.bytTotal);
+                    bolLoop=false;
+                }
+                else
+                {
+                    D1.bytCount = 0;
                     
-                    System.out.println("The dealer has "+D1.cards.get(1));
+                    System.out.println("Your cards");
+                    G1.cards.add(G1.card());
+                    D1.cards.add(D1.card());
+                    G1.cards.add(G1.card());
+                    System.out.println("");
+                    System.out.println("Dealer's top card");
+                    D1.cards.add(D1.card());
                     
-                    System.out.println("Would you like to hit or stand. (Please type either hit or stand)");
+                    D1.bytTotal = D1.getHandTotal();
                     
                     while(bolLoop==true)
                     {
-                        strUserInput=new Scanner(System.in).next();
-                        if("hit".equalsIgnoreCase(strUserInput))
+                        G1.bytTotal = G1.getHandTotal();
+                        System.out.println("Your total is "+G1.bytTotal);
+                        
+                        System.out.println("The dealer has "+D1.cards.get(1));
+                        
+                        System.out.println("Would you like to hit or stand. (Please type either hit or stand)");
+                        
+                        while(bolLoop==true)
                         {
-                            G1.card();
-                            bolLoop=false;
-                            G1.bytTotal = G1.getHandTotal();
-                            if(G1.bytTotal >21)
+                            strUserInput=new Scanner(System.in).next();
+                            if("hit".equalsIgnoreCase(strUserInput))
                             {
-                                strUserInput="leave";
+                                G1.cards.add(G1.card());
+                                G1.bytTotal = G1.getHandTotal();
+                                if(G1.cards.size()==5)
+                                {
+                                    strUserInput="";
+                                } 
+                                bolLoop=false;
+                            }
+                            else if("stand".equalsIgnoreCase(strUserInput))
+                            {
+                                bolLoop=false;
+                            }
+                            else
+                            {
+                                bolLoop=true;
+                                System.out.println("Please type either hit or stand");
                             }
                         }
-                        else if("stand".equalsIgnoreCase(strUserInput))
+                        if(G1.bytTotal > 21)
                         {
+                            strUserInput="";
                             bolLoop=false;
+                        }
+                        if(strUserInput.equalsIgnoreCase("hit"))
+                        {
+                            bolLoop=true;
+                        }
+                    }
+                    bolLoop=true;
+                    if(G1.bytTotal >21)
+                    {
+                        System.out.println("You busted. You lost");
+                        G1.shrMoney -= G1.shrBet;
+                        G1.bytLoss +=1;
+                        G1.GameWL.add("Loss");
+                    }
+                    else
+                    {
+                        System.out.println("\nDealer's cards: ");
+                        System.out.println(D1.cards.get(0)+"\n"+D1.cards.get(1));
+                        
+                        while(D1.bytTotal<17)
+                        {
+                            D1.card();
+                            D1.bytTotal = D1.getHandTotal();
+                        }
+                        
+                        if(D1.bytTotal>21)
+                        {
+                            System.out.println("Dealer busted. You win");
+                            G1.shrMoney += G1.shrBet;
+                            G1.bytWin +=1;
+                            G1.GameWL.add("Win");
+                        }
+                        else if(G1.cards.size()==5)
+                        {
+                            System.out.println("You got five cards. You win");
+                            G1.shrMoney += G1.shrBet;
+                            G1.bytWin +=1;
+                            G1.GameWL.add("Win");
+                        }
+                        else if(D1.bytTotal>G1.bytTotal)
+                        {
+                            System.out.println("Dealer beat you. You lost");
+                            G1.shrMoney -= G1.shrBet;
+                            G1.bytLoss +=1;
+                            G1.GameWL.add("Loss");
+                        }
+                        else if (D1.bytTotal==G1.bytTotal)
+                        {
+                            System.out.println("Same score. It's a draw");
+                            G1.GameWL.add("Draw");
                         }
                         else
                         {
-                            bolLoop=true;
-                            System.out.println("Please type either hit or stand");
+                            System.out.println("You beat the dealer. You win");
+                            G1.shrMoney += G1.shrBet;
+                            G1.bytWin +=1;
+                            G1.GameWL.add("Win");
                         }
                     }
-                    if(strUserInput.equalsIgnoreCase("hit"))
-                    {
-                        bolLoop=true;
-                    }
                 }
-                bolLoop=true;
-                if(G1.bytTotal >21)
-                {
-                    System.out.println("You busted");
-                    G1.shrMoney -= G1.shrBet;
-                    G1.bytLoss +=1;
-                    G1.GameWL.add("Loss");
-                }
-                
-                while(D1.bytTotal<17)
-                {
-                    D1.card();
-                    D1.bytTotal = D1.getHandTotal();
-                }
+                D1.cards.clear();
+                G1.cards.clear();
             }
         }while(bolLoop==true);
     }

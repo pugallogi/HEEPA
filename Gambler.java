@@ -9,12 +9,16 @@ import java.util.*;
 
 public class Gambler extends Person
 {
-    static byte shrGamesPlayed;
+    //Declare a static byte for GamesPlayed
+    static byte bytGamesPlayed;
     ArrayList<String> GameWL = new <String>ArrayList();
+    //Declare a short for bets
     short shrBet;
+    //declare static byte for wins and losses
     static byte bytWin, bytLoss;
+    //declare a static short for moeny
     static short shrMoney;
-
+    static byte shrGamesPlayed;
 
     Gambler(String s)
     {
@@ -139,3 +143,4 @@ public class Gambler extends Person
         return bytTotal;
     }
 }
+

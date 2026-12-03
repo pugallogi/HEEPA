@@ -118,6 +118,7 @@ public class Gambler extends Person
         byte bytAces = 0;
         
         //for loop - loops through each card in the arraylist
+        //k
 
         for (byte i = 0; i < this.cards.size(); i++) 
         {
@@ -149,8 +150,6 @@ public class Gambler extends Person
         
         // Returns the final calculated hand total as a byte
         return bytTotal;
-    }
-    
-    
+    }    
 }
 

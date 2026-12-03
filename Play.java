@@ -14,6 +14,8 @@ public class Play
         String strUserInput;
         boolean bolLoop=true;
         
+        Dealer D1 = new Dealer("Donna");
+        
         System.out.println("Hello there what is your name?");
         
         //populating strUserInput with users response
@@ -27,10 +29,56 @@ public class Play
         
         do
         {
-            System.out.println("Current Money: ");
+            System.out.println("Current Money: "+G1.getMoney());
             
-            
-            
-        }while(bolLoop);
+            System.out.println("Bet of : $"+G1.bet());
+            if(G1.shrBet==0)
+            {
+                bolLoop=false;
+            }
+            else
+            {
+                G1.card();
+                D1.card();
+                G1.card();
+                D1.card();
+                
+                
+                while(bolLoop==true)
+                {
+                    G1.bytTotal = G1.getHandTotal();
+                    System.out.println("You total is "+G1.bytTotal);
+                    
+                    System.out.println("The dealer has "+D1.cards.get(1));
+                    
+                    System.out.println("Would you like to hit or stand. (Please type either hit or stand)");
+                    
+                    while(bolLoop==true)
+                    {
+                        strUserInput=new Scanner(System.in).next();
+                        if("hit".equalsIgnoreCase(strUserInput))
+                        {
+                            G1.card();
+                            bolLoop=false;
+                        }
+                        else if("stand".equalsIgnoreCase(strUserInput))
+                        {
+                            bolLoop=false;
+                        }
+                        else
+                        {
+                            bolLoop=true;
+                            System.out.println("Please type either hit or stand");
+                        }
+                    }
+                    if(strUserInput.equalsIgnoreCase("hit"))
+                    {
+                        bolLoop=true;
+                    }
+                }
+                
+                
+            }
+        }while(bolLoop==true);
     }
 }

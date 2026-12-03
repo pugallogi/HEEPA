@@ -14,6 +14,9 @@ public class Dealer extends Person
     
     public static String strDefaultName = "Dealer";
     
+    //keeps track of dealers card to only reveal their second card
+    static byte bytCount;
+    
     // Constructor
     Dealer(String name) 
     {
@@ -104,8 +107,11 @@ public class Dealer extends Person
         //generate a number and set tempCard to that value
         tempCard = (byte)(Math.random()*13+1);
         
+        //add to the card count
+        bytCount+=1;
+        
         //with an if statement state the card the was drawn
-        if(tempCard==1)
+        if(tempCard==1&&bytCount>=2)
         {
             System.out.println("It's an ace");
         }

@@ -21,7 +21,6 @@ public class Gambler extends Person
     static byte shrGamesPlayed;
     
     //getter to return money
-    //k
     public short getMoney()
     {
         return this.shrTokens;
@@ -118,8 +117,6 @@ public class Gambler extends Person
         byte bytAces = 0;
         
         //for loop - loops through each card in the arraylist
-        //k
-
         for (byte i = 0; i < this.cards.size(); i++) 
         {
             // select card at index 1

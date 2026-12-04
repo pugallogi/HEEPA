@@ -57,7 +57,7 @@ public class Play
                                 
                                 if("yes".equalsIgnoreCase(strUserInput))
                                 {
-                                    System.out.println("Ok. You leave");
+                                    System.out.println("Ok. You leave HEEPA BlackJack");
                                     bolLoop=false;
                                 }
                                 else if("no".equalsIgnoreCase(strUserInput))
@@ -82,7 +82,7 @@ public class Play
                                 
                                 if("yes".equalsIgnoreCase(strUserInput))
                                 {
-                                    System.out.println("Ok. You leave");
+                                    System.out.println("Ok. You leave HEEPA BlackJack");
                                     bolLoop=false;
                                 }
                                 else if("no".equalsIgnoreCase(strUserInput))
@@ -107,7 +107,7 @@ public class Play
                                 
                                 if("yes".equalsIgnoreCase(strUserInput))
                                 {
-                                    System.out.println("Ok. You leave");
+                                    System.out.println("Ok. You leave HEEPA BlackJack");
                                     bolLoop=false;
                                 }
                                 else if("no".equalsIgnoreCase(strUserInput))
@@ -132,6 +132,10 @@ public class Play
                             bolLoop=true;
                             System.out.println("Please type either yes or no");
                         }
+                    }
+                    if("no".equalsIgnoreCase(strUserInput))
+                    {
+                        bolLoop=true;
                     }
                 }
                 else
@@ -269,6 +273,7 @@ public class Play
                 }
                 D1.cards.clear();
                 G1.cards.clear();
+                
             }
         }while(bolLoop==true);
         

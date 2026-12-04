@@ -110,26 +110,29 @@ public class Dealer extends Person
         //add to the card count
         bytCount+=1;
         
-        //with an if statement state the card the was drawn
-        if(tempCard==1&&bytCount>=2)
+        if(bytCount>=2)
         {
-            System.out.println("It's an ace");
-        }
-        else if(tempCard==11)
-        {
-            System.out.println("It's a jack");
-        }
-        else if(tempCard==12)
-        {
-            System.out.println("It's a queen");
-        }
-        else if(tempCard==13)
-        {
-            System.out.println("It's a king");
-        }
-        else
-        {
-            System.out.println("It's a "+tempCard);
+            //with an if statement state the card the was drawn
+            if(tempCard==1)
+            {
+                System.out.println("It's an ace");
+            }
+            else if(tempCard==11)
+            {
+                System.out.println("It's a jack");
+            }
+            else if(tempCard==12)
+            {
+                System.out.println("It's a queen");
+            }
+            else if(tempCard==13)
+            {
+                System.out.println("It's a king");
+            }
+            else
+            {
+                System.out.println("It's a "+tempCard);
+            }
         }
         
         //set anything above 10 to 10

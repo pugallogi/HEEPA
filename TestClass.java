@@ -9,12 +9,6 @@ public class TestClass
 {
     public static void main(String[] args)
     {
-        Dealer d1 = new Dealer("test");
-        
-        //doesn't go into cards arraylist
-        d1.cards.add(d1.card());
-        d1.cards.add(d1.card());
-        
-        System.out.println(d1.getHandTotal());
+        Play.play();
     }
 }

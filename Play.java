@@ -22,7 +22,7 @@ public class Play
         strUserInput = new Scanner(System.in).nextLine();
         Gambler G1 = new Gambler(strUserInput);
         
-        G1.GameWL.add(null);
+        G1.GameWL.add("NOGAMES");
         //outputting welcome screen
         System.out.println("Welcome to HEEPA BlackJack " + G1.strPlayerName);
         
@@ -48,7 +48,7 @@ public class Play
                     while(bolLoop==true)
                     {
                         strUserInput=new Scanner(System.in).next();
-                        if("yes".equalsIgnoreCase(strUserInput)&&G1.GameWL.get(G1.GameWL.size()-1).equals(null))
+                        if("yes".equalsIgnoreCase(strUserInput)&&G1.GameWL.get(G1.GameWL.size()-1).equals("NOGAMES"))
                         {
                             System.out.println("You got to play at least one game right!");
                             System.out.println("Are you sure?");

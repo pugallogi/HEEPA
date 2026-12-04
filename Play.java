@@ -22,6 +22,7 @@ public class Play
         strUserInput = new Scanner(System.in).nextLine();
         Gambler G1 = new Gambler(strUserInput);
         
+        G1.GameWL.add(null);
         //outputting welcome screen
         System.out.println("Welcome to HEEPA BlackJack " + G1.strPlayerName);
         
@@ -29,16 +30,16 @@ public class Play
         
         do
         {
-            if(G1.shrMoney==0)
+            if(G1.shrTokens==0)
             {
                 bolLoop=false;
                 System.out.println("You were kicked out because your broke");
             }
             else
             {
-                System.out.println("Current Money: "+G1.getMoney());
+                System.out.println("Current Tokens: "+G1.getMoney());
                 
-                System.out.println("Bet of : $"+G1.bet());
+                System.out.println("Bet of : "+G1.bet());
                 
                 if(G1.shrBet==0)
                 {
@@ -58,6 +59,7 @@ public class Play
                                 if("yes".equalsIgnoreCase(strUserInput))
                                 {
                                     System.out.println("Ok. You leave HEEPA BlackJack");
+                                    System.out.println("You had a record of: \nWins: "+G1.bytWin+"  Losses: "+G1.bytLoss);
                                     bolLoop=false;
                                 }
                                 else if("no".equalsIgnoreCase(strUserInput))
@@ -83,6 +85,7 @@ public class Play
                                 if("yes".equalsIgnoreCase(strUserInput))
                                 {
                                     System.out.println("Ok. You leave HEEPA BlackJack");
+                                    System.out.println("You had a record of: \nWins: "+G1.bytWin+"  Losses: "+G1.bytLoss);
                                     bolLoop=false;
                                 }
                                 else if("no".equalsIgnoreCase(strUserInput))
@@ -108,6 +111,7 @@ public class Play
                                 if("yes".equalsIgnoreCase(strUserInput))
                                 {
                                     System.out.println("Ok. You leave HEEPA BlackJack");
+                                    System.out.println("You had a record of: \nWins: "+G1.bytWin+"  Losses: "+G1.bytLoss);
                                     bolLoop=false;
                                 }
                                 else if("no".equalsIgnoreCase(strUserInput))
@@ -229,7 +233,7 @@ public class Play
                     if(G1.bytTotal >21)
                     {
                         System.out.println("You busted. You lost");
-                        G1.shrMoney -= G1.shrBet;
+                        G1.shrTokens -= G1.shrBet;
                         G1.bytLoss +=1;
                         G1.GameWL.add("Loss");
                     }
@@ -248,35 +252,35 @@ public class Play
                         if(D1.bytTotal>21)
                         {
                             System.out.println("Dealer busted. You win");
-                            G1.shrMoney += G1.shrBet;
+                            G1.shrTokens += G1.shrBet;
                             G1.bytWin +=1;
                             G1.GameWL.add("Win");
                         }
                         else if(G1.cards.size()==5)
                         {
                             System.out.println("You got five cards. You win");
-                            G1.shrMoney += G1.shrBet;
+                            G1.shrTokens += G1.shrBet;
                             G1.bytWin +=1;
                             G1.GameWL.add("Win");
                         }
                         else if(D1.bytTotal>G1.bytTotal)
                         {
                             System.out.println("Dealer beat you. You lost");
-                            G1.shrMoney -= G1.shrBet;
+                            G1.shrTokens -= G1.shrBet;
                             G1.bytLoss +=1;
                             G1.GameWL.add("Loss");
                         }
                         else if (D1.bytTotal==21&&G1.bytTotal==21&&G1.cards.size()==2&&D1.cards.size()>2)
                         {
                             System.out.println("Blackjack. You win");
-                            G1.shrMoney += G1.shrBet;
+                            G1.shrTokens += G1.shrBet;
                             G1.bytWin +=1;
                             G1.GameWL.add("Win");
                         }
                         else if (D1.bytTotal==21&&G1.bytTotal==21&&G1.cards.size()>2&&D1.cards.size()==2)
                         {
                             System.out.println("Dealer had blackjack. You lose");
-                            G1.shrMoney -= G1.shrBet;
+                            G1.shrTokens -= G1.shrBet;
                             G1.bytLoss +=1;
                             G1.GameWL.add("Loss");
                         }
@@ -293,15 +297,16 @@ public class Play
                         else
                         {
                             System.out.println("You beat the dealer. You win");
-                            G1.shrMoney += G1.shrBet;
+                            G1.shrTokens += G1.shrBet;
                             G1.bytWin +=1;
                             G1.GameWL.add("Win");
                         }
                     }
+                    
+                    System.out.print('\u000C');
                 }
-                D1.cards.clear();
                 G1.cards.clear();
-                
+                D1.cards.clear();
             }
         }while(bolLoop==true);
         

@@ -20,7 +20,7 @@ public class Gambler extends Person
     static short shrTokens;
     static byte shrGamesPlayed;
     
-    
+    //constructor for gambler
     Gambler(String s)
     {
         super(s);
@@ -36,31 +36,39 @@ public class Gambler extends Person
     //Private method that takes GameWL for outputing Win/Loss ratio to the screen
     public short bet()
     {
+        //Create a variable for type boolean for error-trapping
         boolean bolE = true;
+        
+        //do-while loop that runs when the player places a bet
         do
         {
+            //try catch block to ensure player bets a valid amount
             try
             {
                 System.out.println("How much do you want to bet?");
                 System.out.println("To exit, please bet 0");
                 shrBet=new Scanner(System.in).nextShort();
                 bolE=false;
+                
+                //Checks if user's bet is valid
                 if(shrBet > shrTokens)
                 {
                     bolE = true;
-                    System.out.println("ERROR PLEASE ENTER AN AMOUNT OF MONEY YOU HAVE");
+                    System.out.println("ERROR PLEASE ENTER AN AMOUNT OF TOKENS YOU HAVE");
                 }
+                //Checks if user's bet is at least 0
                 else if (shrBet < 0)
                 {
                     System.out.println("ERROR PLEASE ENTER A NUMBER GREATER THAN 0");
                     bolE = true;
                 }
-            }catch(Exception e)
+            }catch(Exception e) //catch block is used to ensure player enters a number
             {
                 System.out.println("ERROR PLEASE ENTER A NUMBER");
                 bolE = true;
             }
         }while(bolE);
+        //returns the bet to where it was called
         return shrBet;
     }
     

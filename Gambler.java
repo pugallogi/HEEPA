@@ -17,19 +17,19 @@ public class Gambler extends Person
     //declare static byte for wins and losses
     static byte bytWin, bytLoss;
     //declare a static short for moeny
-    static short shrMoney;
+    static short shrTokens;
     static byte shrGamesPlayed;
     
     //getter to return money
     public short getMoney()
     {
-        return this.shrMoney;
+        return this.shrTokens;
     }
     
     Gambler(String s)
     {
         super(s);
-        this.shrMoney=500;
+        this.shrTokens=500;
     }
     
     
@@ -47,7 +47,7 @@ public class Gambler extends Person
                 System.out.println("To exit, please bet 0");
                 shrBet=new Scanner(System.in).nextShort();
                 bolE=false;
-                if(shrBet > shrMoney)
+                if(shrBet > shrTokens)
                 {
                     bolE = true;
                     System.out.println("ERROR PLEASE ENTER AN AMOUNT OF MONEY YOU HAVE");

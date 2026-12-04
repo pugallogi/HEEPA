@@ -181,26 +181,36 @@ public class Play
                         //prompts user to either hit or stand
                         System.out.println("Would you like to hit or stand. (Please type either hit or stand)");
                         
-                        //while loop - runs as long as gambler chooses t
+                        //while loop - runs as long as gambler chooses to hit
                         while(bolLoop==true)
                         {
+                            //populates String variable with user input
                             strUserInput=new Scanner(System.in).next();
+                            
+                            //if statement - checks if user enters hit or stand
                             if("hit".equalsIgnoreCase(strUserInput))
                             {
+                                //draws a card for gambler and recalulate's the gambler's total
                                 G1.cards.add(G1.card());
                                 G1.bytTotal = G1.getHandTotal();
+                                
+                                //if statement - checks if the gambler has been deallt five cards without busting
                                 if(G1.cards.size()==5)
                                 {
                                     strUserInput="";
                                 } 
+                                //set bolLoop to false to end the gambler's turn
                                 bolLoop=false;
                             }
+                            //else if statement - checks if user chooses to stand
                             else if("stand".equalsIgnoreCase(strUserInput))
                             {
+                                //set bolLoop to false to end the gambler's turn
                                 bolLoop=false;
                             }
                             else
                             {
+                                //set bolLoop to true so tha the while loop repeats and prompts the user to hit or stand
                                 bolLoop=true;
                                 System.out.println("Please type either hit or stand");
                             }

@@ -206,7 +206,7 @@ public class Play
                                 //set bolLoop to false to end the gambler's turn
                                 bolLoop=false;
                             }
-                            //else if statement - checks if user chooses to stand
+                            //else if statement - checks if gambler chooses to stand
                             else if("stand".equalsIgnoreCase(strUserInput))
                             {
                                 //set bolLoop to false to end the gambler's turn
@@ -219,81 +219,108 @@ public class Play
                                 System.out.println("Please type either hit or stand");
                             }
                         }
+                        //if statement - checks if gambler has gone over 21 cards
                         if(G1.bytTotal > 21)
                         {
+                            //Clear user input and set bolLoop to false to gambler's turn
                             strUserInput="";
                             bolLoop=false;
                         }
+                        //if statement - check if the gambler choses to hit
                         if(strUserInput.equalsIgnoreCase("hit"))
                         {
+                            //set bolLoop to true to start the gambler's new turn
                             bolLoop=true;
                         }
                     }
+                    
+                    //set bolLoop to true
                     bolLoop=true;
+                    //if statement - checks if the gambler's hand has gone over 21 cards (busted)
                     if(G1.bytTotal >21)
                     {
+                        //Print that the user has busted
                         System.out.println("You busted. You lost");
+                        
+                        //subtract the gambler's bet from their total amount of tokens
                         G1.shrTokens -= G1.shrBet;
+                        //Incrtements the player's totlal loss by 1
                         G1.bytLoss +=1;
+                        //adds one loss the the gsmbler's ArrayList
                         G1.GameWL.add("Loss");
                     }
+                    //else statment - runs if the player has not busted
                     else
                     {
+                        // Reveals the dealers first two cards 
                         System.out.println("\nDealer's cards: ");
                         System.out.println(D1.cards.get(0)+"\n"+D1.cards.get(1));
                         
+                        //while loop - dealer draws until total reaches 17 cards
                         while(D1.bytTotal<17)
                         {
+                            //draws a new card, adds too the dealer's hand, recalculates the dealers score, and print new total
                             D1.cards.add(D1.card());
                             D1.bytTotal = D1.getHandTotal();
                             System.out.println("The dealer has "+D1.bytTotal+"\n");
                         }
                         
+                        //if statement - checks the dealer's hand has gone over 21 cards (busted)
                         if(D1.bytTotal>21)
                         {
+                            //print that the dealer has busted, pays the user'ss bet, and adss one win tho the gambler's ArrayList
                             System.out.println("Dealer busted. You win");
                             G1.shrTokens += G1.shrBet;
                             G1.bytWin +=1;
                             G1.GameWL.add("Win");
                         }
+                        //else if statement - checks if the player reached 5 cards without busting
                         else if(G1.cards.size()==5)
                         {
+                            //print that the user has won , pay's the user's bet, adds one win to the gambler's ArrayList
                             System.out.println("You got five cards. You win");
                             G1.shrTokens += G1.shrBet;
                             G1.bytWin +=1;
                             G1.GameWL.add("Win");
                         }
+                        //else if statement - checks if the dealer's score is higher than the gambler's score
                         else if(D1.bytTotal>G1.bytTotal)
                         {
+                            //prints that the gambler lost, subtract the user's bet from their total, incemenets loss count and add to ArrayList
                             System.out.println("Dealer beat you. You lost");
                             G1.shrTokens -= G1.shrBet;
                             G1.bytLoss +=1;
                             G1.GameWL.add("Loss");
                         }
+                        //else if statement - checks if both the gambler and dealer have 21 cards, but the gabler has black jack
                         else if (D1.bytTotal==21&&G1.bytTotal==21&&G1.cards.size()==2&&D1.cards.size()>2)
                         {
+                            
                             System.out.println("Blackjack. You win");
                             G1.shrTokens += G1.shrBet;
                             G1.bytWin +=1;
                             G1.GameWL.add("Win");
-                        }
+                        }//checks if the both have 21 cards but dealer has natural blackjack
                         else if (D1.bytTotal==21&&G1.bytTotal==21&&G1.cards.size()>2&&D1.cards.size()==2)
                         {
+                            //prints that the user has a blackjack
                             System.out.println("Dealer had blackjack. You lose");
                             G1.shrTokens -= G1.shrBet;
                             G1.bytLoss +=1;
                             G1.GameWL.add("Loss");
-                        }
+                        }//check if both have natural blackjack
                         else if (D1.bytTotal==21&&G1.bytTotal==21&&D1.cards.size()==2&&G1.cards.size()==2)
                         {
                             System.out.println("Dealer had blackjack too. You push");
                             G1.GameWL.add("Draw");
                         }
+                        //checks if both have same score
                         else if (D1.bytTotal==G1.bytTotal)
                         {
                             System.out.println("Same score. It's a push");
                             G1.GameWL.add("Draw");
                         }
+                        //check if gambler has higher score than dealer
                         else
                         {
                             System.out.println("You beat the dealer. You win");
@@ -302,9 +329,8 @@ public class Play
                             G1.GameWL.add("Win");
                         }
                     }
-                    
-                    System.out.print('\u000C');
                 }
+                //clear arraylists
                 G1.cards.clear();
                 D1.cards.clear();
             }

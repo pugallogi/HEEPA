@@ -9,7 +9,7 @@ public class TestClass
 {
     public static void main(String[] args)
     {
+        //calls play class play method to start game
         Play.play();
-        //test class
     }
 }

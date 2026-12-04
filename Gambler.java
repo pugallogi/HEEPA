@@ -36,7 +36,6 @@ public class Gambler extends Person
     
     
     //Private method that takes GameWL for outputing Win/Loss ratio to the screen
-    //k
     public short bet()
     {
         boolean bolE = true;

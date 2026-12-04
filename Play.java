@@ -71,30 +71,48 @@ public class Play
                 }
                 else
                 {
+                    //initializes card count to 0
                     D1.bytCount = 0;
                     
+                    //generates and prints card value and adds to the gambler ArrayList
                     System.out.println("Your cards");
                     G1.cards.add(G1.card());
                     
                     //dealer card
+                    //deals the dealer's first hidden card and adds the the dealer's ArrayList
                     D1.cards.add(D1.card());
+                    
+                    //deals the gambler's second card and adds it to the gambler's hand
                     G1.cards.add(G1.card());
+                    
+                    //prints the dealer's first visible card
                     System.out.println("");
                     System.out.println("Dealer's top card");
+                    
+                    //Deals the dealer's second card and adds it to the dealers hand
                     D1.cards.add(D1.card());
                     
+                    //calculates the dealer's current card value and sets it as the dealer's bytTotal value
                     D1.bytTotal = D1.getHandTotal();
                     
+                    //initalize boolean bolLoop as true
                     bolLoop=true;
+                    //while loop, runs as long as bool loop is true
                     while(bolLoop==true)
                     {
+                        //calculate the player's current score
                         G1.bytTotal = G1.getHandTotal();
+                        
+                        //print the gambler's current score
                         System.out.println("Your total is "+G1.bytTotal);
                         
+                        ////print the dealer's second card at index 1, keeping index 0 hidden
                         System.out.println("The dealer has "+D1.cards.get(1));
                         
+                        //prompts user to either hit or stand
                         System.out.println("Would you like to hit or stand. (Please type either hit or stand)");
                         
+                        //while loop - runs as long as gambler chooses t
                         while(bolLoop==true)
                         {
                             strUserInput=new Scanner(System.in).next();

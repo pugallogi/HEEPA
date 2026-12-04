@@ -32,7 +32,7 @@ public class Gambler extends Person
         this.shrTokens=500;
     }
     
-    
+    //REMOVE THIS AFTER
     
     //Private method that takes GameWL for outputing Win/Loss ratio to the screen
     public short bet()

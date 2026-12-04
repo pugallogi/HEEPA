@@ -36,9 +36,9 @@ public class Play
             }
             else
             {
-                System.out.println("Current Money: "+G1.getMoney());
+                System.out.println("Current Tokens: "+G1.getMoney());
                 
-                System.out.println("Bet of : $"+G1.bet());
+                System.out.println("Bet of : "+G1.bet());
                 
                 if(G1.shrBet==0)
                 {

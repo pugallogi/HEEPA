@@ -22,6 +22,7 @@ public class Play
         strUserInput = new Scanner(System.in).nextLine();
         Gambler G1 = new Gambler(strUserInput);
         
+        G1.GameWL.add(null);
         //outputting welcome screen
         System.out.println("Welcome to HEEPA BlackJack " + G1.strPlayerName);
         

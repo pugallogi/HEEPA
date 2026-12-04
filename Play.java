@@ -288,10 +288,9 @@ public class Play
                             G1.GameWL.add("Win");
                         }
                     }
+                    
+                    System.out.print('\u000C');
                 }
-                D1.cards.clear();
-                G1.cards.clear();
-                
             }
         }while(bolLoop==true);
         

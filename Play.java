@@ -42,32 +42,101 @@ public class Play
                 
                 if(G1.shrBet==0)
                 {
-                    bolLoop=false;
                     System.out.println("You stand up to leave");
                     System.out.println("Are you sure you want to go?");
                     while(bolLoop==true)
+                    {
+                        strUserInput=new Scanner(System.in).next();
+                        if("yes".equalsIgnoreCase(strUserInput)&&G1.GameWL.get(G1.GameWL.size()-1).equals(null))
                         {
-                            strUserInput=new Scanner(System.in).next();
-                            if("hit".equalsIgnoreCase(strUserInput))
+                            System.out.println("You got to play at least one game right!");
+                            System.out.println("Are you sure?");
+                            while(bolLoop==true)
                             {
-                                G1.cards.add(G1.card());
-                                G1.bytTotal = G1.getHandTotal();
-                                if(G1.cards.size()==5)
+                                strUserInput=new Scanner(System.in).next();
+                                
+                                if("yes".equalsIgnoreCase(strUserInput))
                                 {
-                                    strUserInput="";
-                                } 
-                                bolLoop=false;
-                            }
-                            else if("stand".equalsIgnoreCase(strUserInput))
-                            {
-                                bolLoop=false;
-                            }
-                            else
-                            {
-                                bolLoop=true;
-                                System.out.println("Please type either hit or stand");
+                                    System.out.println("Ok. You leave HEEPA BlackJack");
+                                    bolLoop=false;
+                                }
+                                else if("no".equalsIgnoreCase(strUserInput))
+                                {
+                                    System.out.println("You sit down");
+                                    bolLoop=false;
+                                }
+                                else
+                                {
+                                    bolLoop=true;
+                                    System.out.println("Please type either yes or no");
+                                }
                             }
                         }
+                        else if("yes".equalsIgnoreCase(strUserInput)&&G1.GameWL.get(G1.GameWL.size()-1).equals("Loss"))
+                        {
+                            System.out.println("You can't end on a loss!");
+                            System.out.println("Are you sure?");
+                            while(bolLoop==true)
+                            {
+                                strUserInput=new Scanner(System.in).next();
+                                
+                                if("yes".equalsIgnoreCase(strUserInput))
+                                {
+                                    System.out.println("Ok. You leave HEEPA BlackJack");
+                                    bolLoop=false;
+                                }
+                                else if("no".equalsIgnoreCase(strUserInput))
+                                {
+                                    System.out.println("You sit down");
+                                    bolLoop=false;
+                                }
+                                else
+                                {
+                                    bolLoop=true;
+                                    System.out.println("Please type either yes or no");
+                                }
+                            }
+                        }
+                        else if("yes".equalsIgnoreCase(strUserInput)&&G1.GameWL.get(G1.GameWL.size()-1).equals("Win"))
+                        {
+                            System.out.println("You're on a hot streak!");
+                            System.out.println("Are you sure?");
+                            while(bolLoop==true)
+                            {
+                                strUserInput=new Scanner(System.in).next();
+                                
+                                if("yes".equalsIgnoreCase(strUserInput))
+                                {
+                                    System.out.println("Ok. You leave HEEPA BlackJack");
+                                    bolLoop=false;
+                                }
+                                else if("no".equalsIgnoreCase(strUserInput))
+                                {
+                                    System.out.println("You sit down");
+                                    bolLoop=false;
+                                }
+                                else
+                                {
+                                    bolLoop=true;
+                                    System.out.println("Please type either yes or no");
+                                }
+                            }
+                        }
+                        else if("no".equalsIgnoreCase(strUserInput))
+                        {
+                            System.out.println("You sit down");
+                            bolLoop=false;
+                        }
+                        else
+                        {
+                            bolLoop=true;
+                            System.out.println("Please type either yes or no");
+                        }
+                    }
+                    if("no".equalsIgnoreCase(strUserInput))
+                    {
+                        bolLoop=true;
+                    }
                 }
                 else
                 {
@@ -222,6 +291,7 @@ public class Play
                 }
                 D1.cards.clear();
                 G1.cards.clear();
+                
             }
         }while(bolLoop==true);
         

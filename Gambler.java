@@ -124,7 +124,6 @@ public class Gambler extends Person
         {
             // select card at index 1
             byte currentCard = this.cards.get(i);
-            System.out.println(this.cards.get(i));
             // Checks if the card is an Ace, checks if card value is equal to 1
             if (currentCard == 1) 
             {

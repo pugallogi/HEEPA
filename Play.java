@@ -32,6 +32,7 @@ public class Play
             if(G1.shrMoney==0)
             {
                 bolLoop=false;
+                System.out.println("You were kicked out because your broke");
             }
             else
             {
@@ -42,6 +43,31 @@ public class Play
                 if(G1.shrBet==0)
                 {
                     bolLoop=false;
+                    System.out.println("You stand up to leave");
+                    System.out.println("Are you sure you want to go?");
+                    while(bolLoop==true)
+                        {
+                            strUserInput=new Scanner(System.in).next();
+                            if("hit".equalsIgnoreCase(strUserInput))
+                            {
+                                G1.cards.add(G1.card());
+                                G1.bytTotal = G1.getHandTotal();
+                                if(G1.cards.size()==5)
+                                {
+                                    strUserInput="";
+                                } 
+                                bolLoop=false;
+                            }
+                            else if("stand".equalsIgnoreCase(strUserInput))
+                            {
+                                bolLoop=false;
+                            }
+                            else
+                            {
+                                bolLoop=true;
+                                System.out.println("Please type either hit or stand");
+                            }
+                        }
                 }
                 else
                 {
@@ -49,6 +75,8 @@ public class Play
                     
                     System.out.println("Your cards");
                     G1.cards.add(G1.card());
+                    
+                    //dealer card
                     D1.cards.add(D1.card());
                     G1.cards.add(G1.card());
                     System.out.println("");
@@ -57,6 +85,7 @@ public class Play
                     
                     D1.bytTotal = D1.getHandTotal();
                     
+                    bolLoop=true;
                     while(bolLoop==true)
                     {
                         G1.bytTotal = G1.getHandTotal();
@@ -114,8 +143,9 @@ public class Play
                         
                         while(D1.bytTotal<17)
                         {
-                            D1.card();
+                            D1.cards.add(D1.card());
                             D1.bytTotal = D1.getHandTotal();
+                            System.out.println("The dealer has "+D1.bytTotal+"\n");
                         }
                         
                         if(D1.bytTotal>21)
@@ -139,9 +169,28 @@ public class Play
                             G1.bytLoss +=1;
                             G1.GameWL.add("Loss");
                         }
+                        else if (D1.bytTotal==21&&G1.bytTotal==21&&G1.cards.size()==2&&D1.cards.size()>2)
+                        {
+                            System.out.println("Blackjack. You win");
+                            G1.shrMoney += G1.shrBet;
+                            G1.bytWin +=1;
+                            G1.GameWL.add("Win");
+                        }
+                        else if (D1.bytTotal==21&&G1.bytTotal==21&&G1.cards.size()>2&&D1.cards.size()==2)
+                        {
+                            System.out.println("Dealer had blackjack. You lose");
+                            G1.shrMoney -= G1.shrBet;
+                            G1.bytLoss +=1;
+                            G1.GameWL.add("Loss");
+                        }
+                        else if (D1.bytTotal==21&&G1.bytTotal==21&&D1.cards.size()==2&&G1.cards.size()==2)
+                        {
+                            System.out.println("Dealer had blackjack too. You push");
+                            G1.GameWL.add("Draw");
+                        }
                         else if (D1.bytTotal==G1.bytTotal)
                         {
-                            System.out.println("Same score. It's a draw");
+                            System.out.println("Same score. It's a push");
                             G1.GameWL.add("Draw");
                         }
                         else
@@ -157,5 +206,7 @@ public class Play
                 G1.cards.clear();
             }
         }while(bolLoop==true);
+        
+        
     }
 }

@@ -21,6 +21,7 @@ public class Gambler extends Person
     static byte shrGamesPlayed;
     
     //getter to return money
+    //k
     public short getMoney()
     {
         return this.shrTokens;

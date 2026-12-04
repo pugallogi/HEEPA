@@ -58,6 +58,7 @@ public class Play
                                 if("yes".equalsIgnoreCase(strUserInput))
                                 {
                                     System.out.println("Ok. You leave HEEPA BlackJack");
+                                    System.out.println("You had a record of: \nWins: "+G1.bytWin+"  Losses: "+G1.bytLoss);
                                     bolLoop=false;
                                 }
                                 else if("no".equalsIgnoreCase(strUserInput))
@@ -83,6 +84,7 @@ public class Play
                                 if("yes".equalsIgnoreCase(strUserInput))
                                 {
                                     System.out.println("Ok. You leave HEEPA BlackJack");
+                                    System.out.println("You had a record of: \nWins: "+G1.bytWin+"  Losses: "+G1.bytLoss);
                                     bolLoop=false;
                                 }
                                 else if("no".equalsIgnoreCase(strUserInput))
@@ -108,6 +110,7 @@ public class Play
                                 if("yes".equalsIgnoreCase(strUserInput))
                                 {
                                     System.out.println("Ok. You leave HEEPA BlackJack");
+                                    System.out.println("You had a record of: \nWins: "+G1.bytWin+"  Losses: "+G1.bytLoss);
                                     bolLoop=false;
                                 }
                                 else if("no".equalsIgnoreCase(strUserInput))
@@ -291,6 +294,8 @@ public class Play
                     
                     System.out.print('\u000C');
                 }
+                G1.cards.clear();
+                D1.cards.clear();
             }
         }while(bolLoop==true);
         

@@ -358,7 +358,5 @@ public class Play
                 D1.cards.clear();
             }
         }while(bolLoop==true);
-        
-        
     }
 }

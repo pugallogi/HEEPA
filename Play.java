@@ -1,9 +1,12 @@
 
 /**
- * Write a description of class Play here.
+ * Description: This class should run the game when called using 
+ * the method in other classes to deal cards and ask
+ * questions, and should calculate the winner of each hand 
+ * and modify the variables based on who won
  *
- * @author (your name)
- * @version (a version number or a date)
+ * @author (Eryk Mooder)
+ * @version (11/30/2026)
  */
 //importing scanner 
 import java.util.Scanner;
@@ -11,25 +14,37 @@ public class Play
 {
     public static void play()
     {
+        //declare a variable of type string to hold user input
         String strUserInput;
+        
+        //declare a variable of type boolean for loops
         boolean bolLoop=true;
         
+        //create a dealer object with the name donna
         Dealer D1 = new Dealer("Donna");
         
+        //prompt user to enter their name
         System.out.println("Hello there what is your name?");
         
         //populating strUserInput with users response
         strUserInput = new Scanner(System.in).nextLine();
+        
+        //creates a gambler object with user input
         Gambler G1 = new Gambler(strUserInput);
         
+        //adds an element to the arraylist to check if they leave before they play any hands
         G1.GameWL.add("NOGAMES");
+        
         //outputting welcome screen
         System.out.println("Welcome to HEEPA BlackJack " + G1.strPlayerName);
         
+        //output how much they have to play with
         System.out.println("You have 500 to play with courtesy of us");
         
+        //do while that loop the entire game as long as bolLoop is true
         do
         {
+            //checks if tokens is 0 and sets bolLoop to false to make them leave the game
             if(G1.shrTokens==0)
             {
                 bolLoop=false;
@@ -37,10 +52,14 @@ public class Play
             }
             else
             {
+                //outputs current tokens they have
                 System.out.println("Current Tokens: "+G1.getMoney());
                 
+                //gets their bet and outputs it while setting their bet in the object
                 System.out.println("Bet of : "+G1.bet());
                 
+                //checks if user bet 0 to exit the game and tries to get them to stay
+                //if they are sure it outputs that they leave, their total tokens, and their record
                 if(G1.shrBet==0)
                 {
                     System.out.println("You stand up to leave");
@@ -59,6 +78,7 @@ public class Play
                                 if("yes".equalsIgnoreCase(strUserInput))
                                 {
                                     System.out.println("Ok. You leave HEEPA BlackJack");
+                                    System.out.println("You left with "+G1.shrTokens+" tokens.");
                                     System.out.println("You had a record of: \nWins: "+G1.bytWin+"  Losses: "+G1.bytLoss);
                                     bolLoop=false;
                                 }
@@ -85,6 +105,7 @@ public class Play
                                 if("yes".equalsIgnoreCase(strUserInput))
                                 {
                                     System.out.println("Ok. You leave HEEPA BlackJack");
+                                    System.out.println("You left with "+G1.shrTokens+" tokens.");
                                     System.out.println("You had a record of: \nWins: "+G1.bytWin+"  Losses: "+G1.bytLoss);
                                     bolLoop=false;
                                 }
@@ -111,6 +132,7 @@ public class Play
                                 if("yes".equalsIgnoreCase(strUserInput))
                                 {
                                     System.out.println("Ok. You leave HEEPA BlackJack");
+                                    System.out.println("You left with "+G1.shrTokens+" tokens.");
                                     System.out.println("You had a record of: \nWins: "+G1.bytWin+"  Losses: "+G1.bytLoss);
                                     bolLoop=false;
                                 }
@@ -142,6 +164,7 @@ public class Play
                         bolLoop=true;
                     }
                 }
+                //if bet is valid and above 0 than plays a hand
                 else
                 {
                     //initializes card count to 0

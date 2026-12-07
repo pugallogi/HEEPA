@@ -1,6 +1,8 @@
 
 /**
- * Write a description of class Gambler here.
+ * Description: This is the class that controls the player otherwise the "Gambler". The gambler starts with 500 tokens and has a bet method to ensure that all bets it can place are valid.
+ * The card class generates a number between 1-13 and picks between regular cards or kings, queens, or jacks. It ensures anything above 10 is set to 10 and finally the getHandTotal method that
+ * calculates the dealers hand and prevents the dealer from losing if they have an ace.
  *
  * @author (your name)
  * @version (a version number or a date)
@@ -16,7 +18,7 @@ public class Gambler extends Person
     short shrBet;
     //declare static byte for wins and losses
     static byte bytWin, bytLoss;
-    //declare a static short for moeny
+    //declare a static short for tokens
     static short shrTokens;
     static byte shrGamesPlayed;
     
@@ -27,7 +29,7 @@ public class Gambler extends Person
         this.shrTokens=500;
     }
     
-    //getter to return money
+    //getter to return tokens
     public short getMoney()
     {
         return this.shrTokens;

@@ -1,8 +1,8 @@
 /**
- * Description:
+ * Description: This program should call play class play method to start the game.
  * 
- * @author (your name)
- * @version (a version number or a date)
+ * @author (Hussein Ahmed)
+ * @version (11/30/2026)
  */
 import java.util.Scanner;
 public class TestClass

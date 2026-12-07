@@ -1,6 +1,7 @@
 
 /**
- * Write a description of class Dealer here.
+ * Description: Dealer class extends person, this class represents the dealer in a game of black jack.
+ * This class will keep track of the dealer's cards and calculate their point value.
  *
  * @author (your name)
  * @version (a version number or a date)
